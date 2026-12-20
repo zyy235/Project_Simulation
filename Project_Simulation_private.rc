@@ -1,30 +1,31 @@
 /* THIS FILE WILL BE OVERWRITTEN BY DEV-C++ */
 /* DO NOT EDIT! */
 
-#include <windows.h> // include for version info constants
 
 
 //
 // TO CHANGE VERSION INFORMATION, EDIT PROJECT OPTIONS...
 //
 1 VERSIONINFO
-FILEVERSION 1,0,0,812
-PRODUCTVERSION 1,0,0,812
-FILETYPE VFT_APP
+FILEVERSION 1,2,0,1512
+PRODUCTVERSION 1,2,0,1512
+FILETYPE 0x1 // VFT_APP; the literal keeps this file free of <windows.h>
 {
   BLOCK "StringFileInfo"
   {
     BLOCK "040904E4"
     {
       VALUE "CompanyName", "zyy_bug"
-      VALUE "FileVersion", "1.0.0.812"
-      VALUE "FileDescription", "Project: Simulation"
+      VALUE "FileVersion", "1.2.0.1512"
+      // tech_document.txt (12/7) item 19: the description leads with the project name and
+      // OriginalFilename below repeats the shipped binary name.
+      VALUE "FileDescription", "Project: Simulation - This is the story unprecedented from the ruins of a heart."
       VALUE "InternalName", ""
       VALUE "LegalCopyright", ""
       VALUE "LegalTrademarks", ""
-      VALUE "OriginalFilename", ""
+      VALUE "OriginalFilename", "Project Simulation - The Ephemeral Assurance.exe"
       VALUE "ProductName", "Project: Simulation"
-      VALUE "ProductVersion", "1.0.0.812"
+      VALUE "ProductVersion", "1.2.0.1512"
     }
   }
   BLOCK "VarFileInfo"
@@ -32,3 +33,6 @@ FILETYPE VFT_APP
     VALUE "Translation", 0x0409, 1252
   }
 }
+
+// tech_document.txt (12/7) item 86: the program icon, built by tools/make_icon.py.
+1 ICON "icon.ico"

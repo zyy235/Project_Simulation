@@ -10,43 +10,43 @@ PrivateResource=Project_Simulation_private.rc
 ResourceIncludes=
 MakeIncludes=
 Compiler=
-CppCompiler=-std=c++20 -limgui -limgui_impl_win32 -limgui_impl_dx11 -ld3d11 -ldxgi -ld3dcompiler -ldwmapi -luser32 -lgdi32 -limm32 -lwinmm_@@_
-Linker=imgui.o_@@_imgui_draw.o_@@_imgui_impl_dx11.o_@@_imgui_impl_win32.o_@@_imgui_tables.o_@@_imgui_widgets.o_@@_
+CppCompiler=-std=c++20 -O2 -Iinclude -I._@@_-fmax-include-depth=1000_@@_
+Linker=-lole32 -ld3dcompiler_47 -ldwmapi -ld3d11 -ldxgi -lwindowscodecs -luser32 -lgdi32 -limm32 -lwinmm -lcomdlg32 -loleaut32 -mwindows
 IsCpp=1
-Icon=
-ExeOutput=..\Project_Simulation
-ObjectOutput=..\Project_Simulation
+Icon=icon.ico
+ExeOutput=.
+ObjectOutput=.
 LogOutput=
 LogOutputEnabled=0
-OverrideOutput=0
-OverrideOutputName=Project Simulation.exe
+OverrideOutput=1
+OverrideOutputName=Project Simulation - The Ephemeral Assurance.exe
 HostApplication=
-UseCustomMakefile=1
-CustomMakefile=Makefile.win
+UseCustomMakefile=0
+CustomMakefile=
 CommandLine=
 Folders=
 IncludeVersionInfo=1
 SupportXPThemes=0
 CompilerSet=0
 CompilerSettings=0000000000110000000000000
-UnitCount=1
+UnitCount=25
 
 [VersionInfo]
 Major=1
-Minor=0
+Minor=2
 Release=0
-Build=775
+Build=1512
 LanguageID=1033
 CharsetID=1252
 CompanyName=zyy_bug
-FileVersion=1.0.0.775
-FileDescription=Project: Simulation
+FileVersion=1.2.0.1512
+FileDescription=Project: Simulation - This is the story unprecedented from the ruins of a heart.
 InternalName=
 LegalCopyright=
 LegalTrademarks=
-OriginalFilename=
+OriginalFilename=Project Simulation - The Ephemeral Assurance.exe
 ProductName=Project: Simulation
-ProductVersion=1.0.0.775
+ProductVersion=1.2.0.1512
 AutoIncBuildNr=1
 SyncProduct=1
 
@@ -58,75 +58,245 @@ Compile=1
 Link=1
 Priority=1000
 OverrideBuildCmd=1
-BuildCmd=$(CPP) -c main.cpp -o "../Project_Simulation/main.o" $(CXXFLAGS)
+BuildCmd=$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
 
-[Unit16]
-FileName=imstb_truetype.h
+[Unit2]
+FileName=src\i18n\i18n.cpp
 CompileCpp=1
 Folder=
 Compile=1
 Link=1
 Priority=1000
-OverrideBuildCmd=0
-BuildCmd=
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/i18n.cpp -o i18n.o $(CXXFLAGS)
 
 [Unit3]
+FileName=src\i18n\lang_zh.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/lang_zh.cpp -o lang_zh.o $(CXXFLAGS)
+
+[Unit4]
+FileName=src\i18n\lang_ja.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/lang_ja.cpp -o lang_ja.o $(CXXFLAGS)
+
+[Unit5]
+FileName=src\i18n\lang_fr.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/lang_fr.cpp -o lang_fr.o $(CXXFLAGS)
+
+[Unit6]
+FileName=src\i18n\lang_ui_extra.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/lang_ui_extra.cpp -o lang_ui_extra.o $(CXXFLAGS)
+
+[Unit7]
+FileName=src\i18n\lang_bulk.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/lang_bulk.cpp -o lang_bulk.o $(CXXFLAGS)
+
+[Unit8]
+FileName=src\platform\backend_win32_dx11.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/platform/backend_win32_dx11.cpp -o backend_win32_dx11.o $(CXXFLAGS)
+
+[Unit9]
+FileName=imgui.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c imgui.cpp -o imgui.o $(CXXFLAGS)
+
+[Unit10]
 FileName=imgui_draw.cpp
 CompileCpp=1
 Folder=
 Compile=1
 Link=1
 Priority=1000
-OverrideBuildCmd=0
-BuildCmd=
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c imgui_draw.cpp -o imgui_draw.o $(CXXFLAGS)
 
-[Unit5]
-FileName=imgui_impl_win32.cpp
-CompileCpp=1
-Folder=
-Compile=1
-Link=1
-Priority=1000
-OverrideBuildCmd=0
-BuildCmd=
-
-[Unit6]
+[Unit11]
 FileName=imgui_tables.cpp
 CompileCpp=1
 Folder=
 Compile=1
 Link=1
 Priority=1000
-OverrideBuildCmd=0
-BuildCmd=
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c imgui_tables.cpp -o imgui_tables.o $(CXXFLAGS)
 
-[Unit7]
+[Unit12]
 FileName=imgui_widgets.cpp
 CompileCpp=1
 Folder=
 Compile=1
 Link=1
 Priority=1000
-OverrideBuildCmd=0
-BuildCmd=
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c imgui_widgets.cpp -o imgui_widgets.o $(CXXFLAGS)
 
-[Unit8]
-FileName=imgui_widgets.cpp
+[Unit13]
+FileName=backends\imgui_impl_win32.cpp
 CompileCpp=1
 Folder=
 Compile=1
 Link=1
 Priority=1000
-OverrideBuildCmd=0
-BuildCmd=
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c backends/imgui_impl_win32.cpp -o imgui_impl_win32.o $(CXXFLAGS)
 
-[Unit4]
-FileName=imgui_impl_dx11.cpp
+[Unit14]
+FileName=backends\imgui_impl_dx11.cpp
 CompileCpp=1
 Folder=
 Compile=1
 Link=1
 Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c backends/imgui_impl_dx11.cpp -o imgui_impl_dx11.o $(CXXFLAGS)
+
+[Unit15]
+FileName=include\i18n.h
+CompileCpp=0
+Folder=
+Compile=0
+Link=0
+Priority=1000
 OverrideBuildCmd=0
 BuildCmd=
+
+[Unit16]
+FileName=include\platform.h
+CompileCpp=0
+Folder=
+Compile=0
+Link=0
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit17]
+FileName=include\game_hooks.h
+CompileCpp=0
+Folder=
+Compile=0
+Link=0
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit18]
+FileName=imgui.h
+CompileCpp=0
+Folder=
+Compile=0
+Link=0
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit19]
+FileName=imgui_internal.h
+CompileCpp=0
+Folder=
+Compile=0
+Link=0
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit20]
+FileName=imconfig.h
+CompileCpp=0
+Folder=
+Compile=0
+Link=0
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit21]
+FileName=Project_Simulation_private.h
+CompileCpp=0
+Folder=
+Compile=0
+Link=0
+Priority=1000
+OverrideBuildCmd=0
+BuildCmd=
+
+[Unit22]
+FileName=src\i18n\lang_todo_ach.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/lang_todo_ach.cpp -o lang_todo_ach.o $(CXXFLAGS)
+
+[Unit23]
+FileName=src\i18n\lang_todo_early.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/lang_todo_early.cpp -o lang_todo_early.o $(CXXFLAGS)
+
+[Unit24]
+FileName=src\i18n\lang_todo_late.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/lang_todo_late.cpp -o lang_todo_late.o $(CXXFLAGS)
+
+[Unit25]
+FileName=src\i18n\lang_todo_ui.cpp
+CompileCpp=1
+Folder=
+Compile=1
+Link=1
+Priority=1000
+OverrideBuildCmd=1
+BuildCmd=$(CPP) -c src/i18n/lang_todo_ui.cpp -o lang_todo_ui.o $(CXXFLAGS)
 

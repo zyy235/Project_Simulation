@@ -1,23 +1,32 @@
+# Project: Project Simulation
+# Makefile created by Dev-C++ 5.11
+
 CPP      = g++.exe
 CC       = gcc.exe
 WINDRES  = windres.exe
-RES      = ../Project_Simulation/Project_Simulation_private.res
-OBJ      = ../Project_Simulation/main.o $(RES) \
-           imgui.o imgui_draw.o imgui_impl_dx11.o \
-           imgui_impl_win32.o imgui_tables.o imgui_widgets.o
-LINKOBJ  = $(OBJ)
-LIBS     = -lole32 -ld3dcompiler_47 -ldwmapi -ld3d11 -ldxgi -lwindowscodecs \
-           -luser32 -lgdi32 -limm32 -lwinmm -lcomdlg32 -loleaut32 -mwindows
-INCS     = 
-CXXINCS  = 
-BIN      = "Project Simulation.exe"
-CXXFLAGS = $(CXXINCS) -Wall -Wextra -std=c++20
-CFLAGS   = $(INCS) -Wall -Wextra -std=c++20
+PYTHON   = python.exe
+RES      = ./Project_Simulation_private.res
+OBJ      = ./main.o src/i18n/i18n.o src/i18n/lang_zh.o src/i18n/lang_ja.o src/i18n/lang_fr.o src/i18n/lang_ui_extra.o src/i18n/lang_bulk.o src/i18n/lang_todo_ach.o src/i18n/lang_todo_early.o src/i18n/lang_todo_late.o src/i18n/lang_todo_ui.o src/platform/backend_win32_dx11.o ./imgui.o ./imgui_draw.o ./imgui_tables.o ./imgui_widgets.o ./imgui_impl_win32.o ./imgui_impl_dx11.o $(RES)
+LINKOBJ  = ./main.o src/i18n/i18n.o src/i18n/lang_zh.o src/i18n/lang_ja.o src/i18n/lang_fr.o src/i18n/lang_ui_extra.o src/i18n/lang_bulk.o src/i18n/lang_todo_ach.o src/i18n/lang_todo_early.o src/i18n/lang_todo_late.o src/i18n/lang_todo_ui.o src/platform/backend_win32_dx11.o ./imgui.o ./imgui_draw.o ./imgui_tables.o ./imgui_widgets.o ./imgui_impl_win32.o ./imgui_impl_dx11.o $(RES)
+LIBS     = -L"D:/Dev-Cpp/MinGW64/lib" -L"D:/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -lole32 -ld3dcompiler_47 -ldwmapi -ld3d11 -ldxgi -lwindowscodecs -luser32 -lgdi32 -limm32 -lwinmm -lcomdlg32 -loleaut32 -mwindows
+INCS     = -I"D:/Dev-Cpp/MinGW64/include" -I"D:/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include"
+CXXINCS  = -I"D:/Dev-Cpp/MinGW64/include" -I"D:/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"D:/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.7.1/include/c++"
+# tech_document.txt (12/7) item 19: the raw binary carries the update name. The Android
+# build keeps the short app name, and CMake writes the same long one on Windows.
+BIN      = "Project Simulation - The Ephemeral Assurance.exe"
+CXXFLAGS = $(CXXINCS) -Wall -Wextra -std=c++20 -O2 -Iinclude -I. -fmax-include-depth=1000
+CFLAGS   = $(INCS) -Wall -Wextra
 RM       = rm.exe -f
 
-.PHONY: all all-before all-after clean clean-custom
+.PHONY: all all-before all-after clean clean-custom bump_build
 
 all: all-before $(BIN) all-after
+
+# tech_document.txt (12/18) item 28: the stamp has to be raised before anything reads the header.
+# It used to hang off the .res rule, which OBJ reaches last, so main.o compiled against the
+# previous build's VER_STRING and the exe carried two build numbers -- the resource said N while
+# every save wrote N-1. bump_build rewrites the .rc as well, so the .res rule still fires.
+all-before: bump_build
 
 clean: clean-custom
 	${RM} $(OBJ) $(BIN)
@@ -25,8 +34,69 @@ clean: clean-custom
 $(BIN): $(OBJ)
 	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
 
-../Project_Simulation/main.o: main.cpp
-	$(CPP) -c main.cpp -o ../Project_Simulation/main.o $(CXXFLAGS)
+# VER_STRING is a literal in main.o, and bump_build rewrites private.h on every
+# build, so the header has to be a prerequisite or the stamp silently keeps the
+# value of whichever build last edited main.cpp.
+./main.o: main.cpp Project_Simulation_private.h
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
 
-../Project_Simulation/Project_Simulation_private.res: Project_Simulation_private.rc 
-	$(WINDRES) -i Project_Simulation_private.rc --input-format=rc -o ../Project_Simulation/Project_Simulation_private.res -O coff
+src/i18n/i18n.o: src/i18n/i18n.cpp
+	$(CPP) -c src/i18n/i18n.cpp -o src/i18n/i18n.o $(CXXFLAGS)
+
+src/i18n/lang_zh.o: src/i18n/lang_zh.cpp
+	$(CPP) -c src/i18n/lang_zh.cpp -o src/i18n/lang_zh.o $(CXXFLAGS)
+
+src/i18n/lang_ja.o: src/i18n/lang_ja.cpp
+	$(CPP) -c src/i18n/lang_ja.cpp -o src/i18n/lang_ja.o $(CXXFLAGS)
+
+src/i18n/lang_fr.o: src/i18n/lang_fr.cpp
+	$(CPP) -c src/i18n/lang_fr.cpp -o src/i18n/lang_fr.o $(CXXFLAGS)
+
+src/i18n/lang_ui_extra.o: src/i18n/lang_ui_extra.cpp
+	$(CPP) -c src/i18n/lang_ui_extra.cpp -o src/i18n/lang_ui_extra.o $(CXXFLAGS)
+
+src/i18n/lang_bulk.o: src/i18n/lang_bulk.cpp
+	$(CPP) -c src/i18n/lang_bulk.cpp -o src/i18n/lang_bulk.o $(CXXFLAGS)
+
+src/i18n/lang_todo_ach.o: src/i18n/lang_todo_ach.cpp
+	$(CPP) -c src/i18n/lang_todo_ach.cpp -o src/i18n/lang_todo_ach.o $(CXXFLAGS)
+
+src/i18n/lang_todo_early.o: src/i18n/lang_todo_early.cpp
+	$(CPP) -c src/i18n/lang_todo_early.cpp -o src/i18n/lang_todo_early.o $(CXXFLAGS)
+
+src/i18n/lang_todo_late.o: src/i18n/lang_todo_late.cpp
+	$(CPP) -c src/i18n/lang_todo_late.cpp -o src/i18n/lang_todo_late.o $(CXXFLAGS)
+
+src/i18n/lang_todo_ui.o: src/i18n/lang_todo_ui.cpp
+	$(CPP) -c src/i18n/lang_todo_ui.cpp -o src/i18n/lang_todo_ui.o $(CXXFLAGS)
+
+src/platform/backend_win32_dx11.o: src/platform/backend_win32_dx11.cpp
+	$(CPP) -c src/platform/backend_win32_dx11.cpp -o src/platform/backend_win32_dx11.o $(CXXFLAGS)
+
+./imgui.o: imgui.cpp
+	$(CPP) -c imgui.cpp -o imgui.o $(CXXFLAGS)
+
+./imgui_draw.o: imgui_draw.cpp
+	$(CPP) -c imgui_draw.cpp -o imgui_draw.o $(CXXFLAGS)
+
+./imgui_tables.o: imgui_tables.cpp
+	$(CPP) -c imgui_tables.cpp -o imgui_tables.o $(CXXFLAGS)
+
+./imgui_widgets.o: imgui_widgets.cpp
+	$(CPP) -c imgui_widgets.cpp -o imgui_widgets.o $(CXXFLAGS)
+
+./imgui_impl_win32.o: backends/imgui_impl_win32.cpp
+	$(CPP) -c backends/imgui_impl_win32.cpp -o imgui_impl_win32.o $(CXXFLAGS)
+
+./imgui_impl_dx11.o: backends/imgui_impl_dx11.cpp
+	$(CPP) -c backends/imgui_impl_dx11.cpp -o imgui_impl_dx11.o $(CXXFLAGS)
+
+# Item 28: bump_build rewrites the .rc on every build, so the resource is always restamped and
+# the number in the .exe identifies the binary that was just linked. It is reached through
+# all-before rather than here so the phony recipe runs exactly once per build.
+bump_build:
+	$(PYTHON) tools/bump_build.py
+
+./Project_Simulation_private.res: Project_Simulation_private.rc
+	$(WINDRES) -i Project_Simulation_private.rc --input-format=rc -o ./Project_Simulation_private.res -O coff 
+
