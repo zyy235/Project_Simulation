@@ -1,0 +1,13 @@
+// Top-level build file. The native build itself is the repo-root CMakeLists.txt,
+// driven from app/build.gradle's externalNativeBuild block.
+plugins {
+    id 'com.android.application' version '9.0.0' apply false
+}
+
+ext {
+    // The Android backend is NativeActivity + EGL + GLES3 (src/platform/
+    // backend_android_native.cpp) and ImGui's own android/opengl3 backends, all
+    // of which are in this repo. Nothing has to be downloaded: the NDK that
+    // Android Studio installed is the only requirement.
+    ndkVersion = (project.findProperty('ndkVersion') ?: '28.2.13676358')
+}

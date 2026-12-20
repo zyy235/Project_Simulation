@@ -1,0 +1,123 @@
+// Android application module. The C++ build is the repo-root CMakeLists.txt,
+// selected for the SDL-free Android backend with -DPLF_TARGET=ANDROID.
+//
+// There are no Java sources: the activity is the platform's
+// android.app.NativeActivity, which loads libmain.so (see the manifest's
+// android.app.lib_name and the OUTPUT_NAME "main" in CMakeLists.txt) and calls
+// its android_main(), defined in src/platform/backend_android_native.cpp.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.zyybug.projectsimulation'
+    compileSdk 36
+    ndkVersion rootProject.ext.ndkVersion
+
+    defaultConfig {
+        applicationId 'com.zyybug.projectsimulation'
+        // The EGL/GLES3 path needs GLES 3.0 ("#version 300 es"); API 21 is the
+        // first level that guarantees it and is what the toolchain was verified
+        // against with --target=<abi>21.
+        minSdk 21
+        targetSdk 36
+        versionCode 2
+        versionName '1.2.0'
+
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+
+        externalNativeBuild {
+            cmake {
+                cppFlags '-std=c++20'
+                arguments '-DPLF_TARGET=ANDROID',
+                          '-DANDROID_STL=c++_shared',
+                          '-DCMAKE_BUILD_TYPE=Release'
+                targets 'ProjectSimulation'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('../../CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += ["$buildDir/generated/assets/game"]
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// The game reads its data files through plf::asset_path(), which on Android goes
+// to the AAssetManager, so every file it opens by name (fonts, splash images,
+// BGM, LORE.txt) has to be inside the APK. Saves go to internalDataPath, which
+// is writable.
+def gameAssets = copySpec {
+    from('../../') {
+        include 'consola*.ttf'
+        include '*.png'
+        include '*.mp3'
+        include 'LORE.txt'
+    }
+}
+
+tasks.register('stageGameAssets', Copy) {
+    with gameAssets
+    into "$buildDir/generated/assets/game"
+}
+
+preBuild.dependsOn 'stageGameAssets'
+
+// -DANDROID_STL=c++_shared keeps libc++ out of every ABI's libmain.so, but the
+// runtime has to find libc++_shared.so next to it. AGP does not add it for a
+// CMake build, so it is copied from the NDK into jniLibs.
+def stlLibsDir = "$buildDir/generated/jniLibs"
+tasks.register('stageCppShared', Copy) {
+    def ndk = android.ndkVersion
+    // AGP only picks up jniLibs subfolders named after a real ABI, so each NDK
+    // triple's libc++_shared.so has to land in its arm64-v8a / armeabi-v7a /
+    // x86_64 folder. (Copy.rename transforms the FILE NAME only, so the old
+    // '(.*)-linux-android...' regex never matched 'libc++_shared.so'; the files
+    // stayed under the triple-named folders, AGP silently dropped them, and
+    // dlopen of libmain.so failed at startup with
+    // "library libc++_shared.so not found" -> UnsatisfiedLinkError.)
+    ['arm64-v8a'   : 'aarch64-linux-android',
+     'armeabi-v7a' : 'arm-linux-androideabi',
+     'x86_64'      : 'x86_64-linux-android'].each { abi, triple ->
+        from("${sdkDirectoryFor(ndk)}/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/${triple}") {
+            include 'libc++_shared.so'
+            into abi
+        }
+    }
+    into stlLibsDir
+    onlyIf { file("${sdkDirectoryFor(ndk)}/toolchains/llvm/prebuilt/windows-x86_64").exists() }
+}
+
+tasks.named('preDebugBuild')  { dependsOn 'stageCppShared' }
+tasks.named('preReleaseBuild') { dependsOn 'stageCppShared' }
+
+android.sourceSets.main.jniLibs.srcDirs += stlLibsDir
+
+def sdkDirectoryFor(String version) {
+    def props = new Properties()
+    def local = rootProject.file('local.properties')
+    if (local.exists()) local.withInputStream { props.load(it) }
+    def sdk = props.getProperty('sdk.dir') ?: System.getenv('ANDROID_HOME') ?:
+              "${System.getenv('LOCALAPPDATA')}/Android/Sdk"
+    "${sdk}/ndk/${version}"
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The ImGui OpenGL3 backend is initialised with "#version 300 es". -->
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <!-- The game is driven by its own timer; no gamepad is needed. -->
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="true" />
+
+    <application
+        android:label="Project Simulation"
+        android:allowBackup="true"
+        android:appCategory="game"
+        android:hardwareAccelerated="true"
+        android:resizeableActivity="true"
+        android:extractNativeLibs="false"
+        android:supportsRtl="true">
+
+        <!-- max_aspect lets the window fill tall (20:9 / 21:9) phones instead of
+             being letterboxed by the platform. -->
+        <activity
+            android:name="com.zyybug.projectsimulation.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:maxAspectRatio="2.8"
+            android:screenOrientation="fullSensor"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|fontScale|locale|layoutDirection|touchscreen"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- NativeActivity System.loadLibrary()s this name, so the CMake
+                 target's OUTPUT_NAME is "main" -> libmain.so. The library's
+                 android_main(), in src/platform/backend_android_native.cpp, is
+                 the entry point; it runs the game loop from main.cpp's
+                 game_main() on the thread that owns the EGL context. -->
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="main" />
+        </activity>
+    </application>
+</manifest>
